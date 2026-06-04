@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Современные стили управления | Лендинг курса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        header {
+            background: linear-gradient(135deg, #0b2b40 0%, #1c5d7a 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .subhead {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* навигация */
+        nav {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            padding: 16px 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1c5d7a;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #1c5d7a;
+            color: #0b2b40;
+        }
+
+        /* секции */
+        section {
+            padding: 64px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 32px;
+            color: #0b2b40;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #1c5d7a;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #1c5d7a;
+        }
+        .badge {
+            background: #e0f2fe;
+            color: #0b5e7e;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        /* таблица */
+        .style-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .style-table th, .style-table td {
+            border: 1px solid #dce7ef;
+            padding: 16px 12px;
+            vertical-align: top;
+            text-align: left;
+        }
+        .style-table th {
+            background: #e6f4f0;
+            font-weight: 700;
+            color: #0b2b40;
+        }
+
+        /* форма теста */
+        .quiz-block {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+        }
+        .quiz-question {
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2edf2;
+        }
+        .quiz-question p {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .quiz-options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 6px 0;
+        }
+        .quiz-options input {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+        .btn {
+            background: #1c5d7a;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background: #0b3b4f;
+            transform: scale(1.02);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #eef2f5;
+            border-radius: 24px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: none;
+        }
+        footer {
+            background: #0b2b40;
+            color: #bdd3df;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 24px;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+        @media (max-width: 700px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 0 16px; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Современные стили управления</h1>
+        <div class="subhead">Гибкость, эмпатия и эффективность — как выбрать стиль, который ведёт к результату</div>
+    </div>
+</header>
+
+<nav>
+    <ul class="nav-links">
+        <li><a href="#theory">Теория</a></li>
+        <li><a href="#styles">Стили</a></li>
+        <li><a href="#presentation">Презентация</a></li>
+        <li><a href="#quiz">Тест 15 вопросов</a></li>
+        <li><a href="#resources">Материалы</a></li>
+    </ul>
+</nav>
+
+<main>
+    <!-- ТЕОРИЯ -->
+    <section id="theory">
+        <div class="container">
+            <h2 class="section-title">Почему стили управления изменились?</h2>
+            <p style="font-size:1.1rem; margin-bottom:20px;">Классические стили (авторитарный, демократический, либеральный) не исчезли, но сегодня они эволюционировали. Причины: цифровизация, удалёнка, запрос на автономию от поколений Y/Z, скорость принятия решений.</p>
+            <div class="card-grid">
+                <div class="card"><strong>📌 Скорость</strong><br>Бизнес требует решений за часы, а не недели.</div>
+                <div class="card"><strong>👥 Сложность задач</strong><br>Один эксперт не знает всего — нужна самоорганизация.</div>
+                <div class="card"><strong>🌍 Гибридная работа</strong><br>Невозможен тотальный контроль, важны доверие и метрики.</div>
+                <div class="card"><strong>❤️ Психологическая безопасность</strong><br>Без неё нет инноваций и вовлечённости.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СОВРЕМЕННЫЕ СТИЛИ с таблицей -->
+    <section id="styles">
+        <div class="container">
+            <h2 class="section-title">Современные стили управления: обзор</h2>
+            <table class="style-table">
+                <thead>
+                    <tr><th>Стиль</th><th>Суть</th><th>Когда применять</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Трансформационный</td><td>Вдохновляет через видение, лидер-наставник</td><td>Кризис, изменения, снижение мотивации</td></tr>
+                    <tr><td>Сервисное лидерство</td><td>Руководитель служит команде, убирает барьеры</td><td>Зрелые команды, сервис, IT, креатив</td></tr>
+                    <tr><td>Коучинговый</td><td>Вопросы вместо приказов, развитие сотрудников</td><td>Рост сотрудников, кадровый резерв</td></tr>
+                    <tr><td>Agile-управление</td><td>Самоорганизация, итерации, скрам-мастер</td><td>Разработка продуктов, маркетинг, R&D</td></tr>
+                    <tr><td>Ситуационный</td><td>Смена стиля по модели Херси-Бланшара</td><td>Любая ситуация — главный метанавык</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top:24px;"><strong>⭐ Тренды:</strong> эмпатия, гибридное лидерство, управление через автономию и отчётность.</p>
+        </div>
+    </section>
+
+    <!-- ПРЕЗЕНТАЦИЯ (текстовые слайды) -->
+    <section id="presentation">
+        <div class="container">
+            <h2 class="section-title">Презентация (15 слайдов)</h2>
+            <div class="quiz-block" style="background:#eef3f7;">
+                <div style="display: grid; gap: 20px;">
+                    <div><strong>Слайд 1-2:</strong> Титул + почему стили меняются</div>
+                    <div><strong>Слайд 3-4:</strong> Три классических стиля + их современная роль</div>
+                    <div><strong>Слайд 5:</strong> Трансформационный лидер (пример: Сатья Наделла)</div>
+                    <div><strong>Слайд 6:</strong> Транзакционный стиль (контроль через KPI)</div>
+                    <div><strong>Слайд 7:</strong> Сервисное лидерство (слуга команды)</div>
+                    <div><strong>Слайд 8:</strong> Коучинговый подход — вопросы вместо ответов</div>
+                    <div><strong>Слайд 9:</strong> Демократический стиль 2.0 — вовлечённость</div>
+                    <div><strong>Слайд 10:</strong> Agile-управление: самоорганизация, спринты</div>
+                    <div><strong>Слайд 11:</strong> Либеральный (когда эксперты — хорошо, когда нет — хаос)</div>
+                    <div><strong>Слайд 12:</strong> Ситуационный подход Херси-Бланшара (4 стиля)</div>
+                    <div><strong>Слайд 13:</strong> Матрица: какой стиль выбрать в разных контекстах</div>
+                    <div><strong>Слайд 14:</strong> Тренды 2025+: гибридное лидерство, психобезопасность</div>
+                    <div><strong>Слайд 15:</strong> Итоги: нет идеального стиля, есть гибкость</div>
+                </div>
+                <p style="margin-top: 24px;">📎 <strong>Скачать презентацию в PDF:</strong> <a href="#" style="color:#1c5d7a;">Ссылка для скачивания (готовый файл создайте сами, либо используйте как слайды выше)</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕСТ 15 ВОПРОСОВ (интерактивный) -->
+    <section id="quiz">
+        <div class="container">
+            <h2 class="section-title">Проверьте себя: 15 вопросов</h2>
+            <div class="quiz-block">
+                <form id="quizForm">
+                    <!-- вопросы будут вставлены через JS, но для чистоты напишу вручную -->
+                </form>
+                <button class="btn" id="submitQuiz">Проверить ответы</button>
+                <div id="quizResult" class="result"></div>
+                <p style="margin-top: 20px;">🔗 <strong>Альтернатива:</strong> <a href="#" id="googleFormLink">Создать Google Форму с этими вопросами (инструкция)</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- МАТЕРИАЛЫ ДЛЯ САЙТА / РАЗДАТКА -->
+    <section id="resources">
+        <div class="container">
+            <h2 class="section-title">Материалы для изучения</h2>
+            <div class="card-grid">
+                <div class="card"><strong>📘 Книги</strong><br>«Лидер без титула» – Р. Шарма<br>«Слуга» – Дж. Хантер</div>
+                <div class="card"><strong>📄 Инфографика</strong><br>Модель ситуационного лидерства (Hersey–Blanchard) – скачать PDF</div>
+                <div class="card"><strong>🎓 Гайд для HR</strong><br>Как оценить стиль управления на собеседовании руководителя</div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 | Образовательный проект по современному менеджменту</p>
+        <div class="footer-links">
+            <a href="#theory">Теория</a> | 
+            <a href="#quiz">Тест 15 вопросов</a> |
+            <a href="#">Обратная связь</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 15 вопросов (массив: текст, варианты [A,B,C,D], правильный индекс 0-3 или буква)
+    const questions = [
+        { text: "Какой стиль управления предполагает, что лидер служит команде и убирает барьеры?", options: ["Авторитарный", "Трансформационный", "Сервисное лидерство", "Либеральный"], correct: 2 },
+        { text: "В какой ситуации авторитарный стиль наиболее эффективен?", options: ["Мозговой штурм", "Кризис (пожар, угроза бизнесу)", "Ретроспектива в IT", "Выбор ценностей"], correct: 1 },
+        { text: "Что лежит в основе Agile-управления?", options: ["Годовое планирование без изменений", "Самоорганизация команд и короткие итерации", "Жёсткая вертикаль власти", "Единоличный контроль каждого действия"], correct: 1 },
+        { text: "Какое утверждение лучше описывает коучинговый стиль?", options: ["«Делай, как я сказал»", "«Я не вмешиваюсь»", "«Какие варианты ты видишь?»", "«Давайте проголосуем»"], correct: 2 },
+        { text: "По модели Херси-Бланшара стиль зависит от:", options: ["Зарплаты руководителя", "Зрелости команды и сложности задачи", "Количества сотрудников", "Наличия дресс-кода"], correct: 1 },
+        { text: "Какой стиль чаще применяют в IT и маркетинге для разработки продуктов?", options: ["Авторитарный", "Либеральный без контроля", "Agile", "Бюрократический"], correct: 2 },
+        { text: "Главный тренд современного управления?", options: ["Увеличение приказов", "Психологическая безопасность и эмпатия", "Автоматизация без людей", "Запрет обратной связи"], correct: 1 },
+        { text: "Современный руководитель должен всегда использовать один стиль?", options: ["Да", "Нет — адаптировать под контекст", "Только для малого бизнеса", "Зависит от пола"], correct: 1 },
+        { text: "Для команды senior-экспертов лучше всего подходит:", options: ["Авторитарный с контролем", "Либеральный или делегирующий", "Транзакционный", "Автократический"], correct: 1 },
+        { text: "Что означает транзакционный стиль?", options: ["Вдохновение на подвиги", "Система задача → результат → награда", "Руководитель ничего не требует", "Полное самоуправление"], correct: 1 },
+        { text: "Зачем применяют демократический стиль в современных компаниях?", options: ["Ускорить решения в кризисе", "Повысить вовлечённость и снизить сопротивление", "Устранить обратную связь", "Увеличить дистанцию с подчинёнными"], correct: 1 },
+        { text: "Кто олицетворяет трансформационный стиль?", options: ["Тони Старк", "Сатья Наделла", "Дракула", "Слепой кот"], correct: 1 },
+        { text: "Когда лучше использовать коучинговый подход вместо авторитарного?", options: ["Сотрудник-новичок без базы", "Сотрудник уже имеет базу, нуждается в развитии самостоятельности", "Через 5 минут пожар", "Срочно уволить половину отдела"], correct: 1 },
+        { text: "Что такое гибридное лидерство?", options: ["Только в офисе", "Только удалённо", "Офис + удалёнка, асинхронная коммуникация", "Управление через громкоговоритель"], correct: 2 },
+        { text: "Какой стиль наименее эффективен в долгосрочной перспективе для творческой команды?", options: ["Демократический", "Коучинговый", "Авторитарный (жёсткий)", "Agile"], correct: 2 }
+    ];
+
+    // рендер формы
+    const formContainer = document.getElementById('quizForm');
+    function renderQuiz() {
+        let html = '';
+        questions.forEach((q, idx) => {
+            html += `<div class="quiz-question">
+                        <p>${idx+1}. ${q.text}</p>
+                        <div class="quiz-options">`;
+            q.options.forEach((opt, optIdx) => {
+                html += `<label>
+                            <input type="radio" name="q${idx}" value="${optIdx}">
+                            ${String.fromCharCode(65+optIdx)}. ${opt}
+                        </label>`;
+            });
+            html += `</div></div>`;
+        });
+        formContainer.innerHTML = html;
+    }
+    renderQuiz();
+
+    // проверка
+    document.getElementById('submitQuiz').addEventListener('click', () => {
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selected && parseInt(selected.value) === questions[i].correct) {
+                correctCount++;
+            }
+        }
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.style.display = 'block';
+        let grade = '';
+        if (correctCount === 15) grade = '🎉 Отлично! Вы эксперт!';
+        else if (correctCount >= 12) grade = '✅ Хорошее понимание темы';
+        else if (correctCount >= 8) grade = '📘 Неплохо, но стоит повторить материал';
+        else grade = '📖 Рекомендуем переслушать презентацию и изучить стили ещё раз';
+        resultDiv.innerHTML = `Вы ответили правильно на <strong>${correctCount} из 15</strong> вопросов. ${grade}<br>
+                               <span style="font-size:0.9rem;">Правильные ответы: 1В,2Б,3Б,4В,5Б,6В,7Б,8Б,9Б,10Б,11Б,12Б,13Б,14В,15В</span>`;
+    });
+
+    // инструкция для Google Формы (ссылка-заглушка)
+    document.getElementById('googleFormLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Чтобы создать Google Форму с этими 15 вопросами: 1) Откройте forms.google.com; 2) Создайте новую форму; 3) Вставьте вопросы из теста выше (можно скопировать); 4) В настройках укажите «Викторина» и добавьте правильные ответы. После этого получите рабочую ссылку.');
+    });
+</script>
+</body>
+</html>
